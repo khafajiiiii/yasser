@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06151a"><title>Ali &amp; Yasser</title>
+<style>
+:root{--accent:#d7e9d7;--gold:#f5d69a}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#06151a;color:#fff;font-family:Georgia,'Times New Roman',serif}
+body{min-height:100svh;overflow-x:hidden}
+.scene{position:relative;min-height:100svh;isolation:isolate;overflow:hidden;background:#071a20}
+.scene::before{content:"";position:absolute;inset:0;background:url('winter-tree.png') center 48%/cover no-repeat;z-index:-3;transform:scale(1.015);transition:filter 1.2s,transform 1.2s}
+.scene::after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(2,13,19,.48) 0%,rgba(3,17,23,.12) 36%,rgba(3,16,20,.18) 63%,rgba(2,12,16,.72) 100%),radial-gradient(ellipse at 50% 44%,transparent 25%,rgba(0,8,13,.25) 100%)}
+.scene.grown::before{filter:brightness(1.22) saturate(1.12);transform:scale(1.045)}
+.glass{position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.035) 48%,transparent 75%);z-index:1}
+.snowfall{position:absolute;inset:-20% 0 0;z-index:2;pointer-events:none;opacity:.55;background-image:radial-gradient(2px 2px at 10% 20%,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 70% 10%,#fff 99%,transparent),radial-gradient(2px 2px at 35% 55%,#fff 99%,transparent),radial-gradient(1px 1px at 85% 72%,#fff 99%,transparent);background-size:190px 220px;animation:snow 16s linear infinite}
+@keyframes snow{to{transform:translateY(180px)}}
+.content{position:relative;z-index:4;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:clamp(24px,5vh,54px) 22px 26px;text-align:center}
+.eyebrow{font:10px/1.4 Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#e1e8e2;text-shadow:0 2px 14px #000;margin-top:4px}
+.counter{font-size:clamp(72px,17vw,126px);line-height:.88;letter-spacing:-.055em;color:#fff8e9;text-shadow:0 3px 32px rgba(246,211,151,.55);margin-top:12px;font-weight:400;font-variant-numeric:lining-nums}
+.days-label{font:12px Arial,sans-serif;letter-spacing:.23em;text-transform:lowercase;color:#f1eee7;margin-top:9px;text-shadow:0 2px 12px #000}
+.names{display:flex;align-items:center;justify-content:center;gap:clamp(14px,5vw,42px);margin-top:clamp(24px,5vh,54px);text-shadow:0 2px 16px #000}
+.name{font-size:clamp(25px,6vw,42px);font-style:italic;color:#fff8e9}
+.amp{font-size:clamp(24px,5vw,34px);font-style:italic;color:var(--gold)}
+.since{font:12px Arial,sans-serif;letter-spacing:.08em;color:#f5eee4;margin-top:9px;text-shadow:0 2px 12px #000}
+.spacer{flex:1;min-height:clamp(180px,35vh,390px)}
+.light-count{font:12px Arial,sans-serif;letter-spacing:.08em;color:#fff7e9;text-shadow:0 2px 12px #000;margin-bottom:14px}
+.grow{width:min(92%,520px);min-height:54px;border:1px solid rgba(255,246,220,.65);border-radius:40px;background:linear-gradient(180deg,#ffe6b4,#e9b86f);color:#3c2a1a;font:600 14px Arial,sans-serif;letter-spacing:.02em;box-shadow:0 8px 34px rgba(244,185,105,.25),inset 0 1px 0 #fff;cursor:pointer;transition:transform .2s,filter .2s}
+.grow:active{transform:scale(.975);filter:brightness(1.08)}
+.gifts{display:flex;gap:18px;justify-content:center;margin-top:18px;min-height:0;opacity:0;transform:translateY(10px);transition:.7s}
+.gifts.show{opacity:1;transform:none}
+.present{position:relative;width:37px;height:31px;background:#8b2632;border:1px solid #d7b36e;box-shadow:0 6px 16px #0005}
+.present:before{content:"";position:absolute;left:15px;top:-5px;width:7px;height:35px;background:#d9bd7d}
+.present:after{content:"";position:absolute;left:7px;top:-12px;width:21px;height:10px;border:3px solid #d9bd7d;border-radius:50% 50% 0 50%;transform:rotate(-12deg)}
+.note{position:fixed;z-index:10;inset:0;display:grid;place-items:center;padding:24px;background:rgba(1,10,14,.78);backdrop-filter:blur(9px);opacity:0;pointer-events:none;transition:opacity .5s}
+.note.open{opacity:1;pointer-events:auto}
+.paper{width:min(100%,390px);padding:34px 28px 30px;background:linear-gradient(145deg,#fff8e9,#ead9b9);color:#3e3025;box-shadow:0 20px 80px #0008;text-align:left;transform:translateY(15px);transition:transform .5s}
+.note.open .paper{transform:none}
+.paper h2{font-size:27px;font-weight:400;font-style:italic;margin:0 0 18px}
+.paper p{font-size:16px;line-height:1.65;margin:0}
+.close{display:block;margin:22px 0 0 auto;border:0;background:transparent;color:#604b37;font:12px Arial,sans-serif;cursor:pointer}
+@media(min-width:700px){.scene::before{background-position:center 52%}.content{padding-top:38px}.spacer{min-height:250px}}
+</style></head>
+<body>
+<main class="scene" id="scene">
+<div class="glass"></div><div class="snowfall"></div>
+<section class="content">
+<div class="eyebrow">a little winter keepsake</div>
+<div class="counter" id="days">—</div><div class="days-label">days of us</div>
+<div class="names"><span class="name">Ali</span><span class="amp">&amp;</span><span class="name">Yasser</span></div>
+<div class="since">Together since &nbsp; 01/09/2019</div>
+<div class="spacer"></div>
+<div class="light-count" id="lightCount">That's 1,042 lights</div>
+<button class="grow" id="grow">Grow our tree&nbsp; ✦</button>
+<div class="gifts" id="gifts"><span class="present"></span><span class="present"></span><span class="present"></span></div>
+</section>
+<div class="note" id="note"><article class="paper"><h2>For Yasser,</h2><p>Some friendships become part of your story in the best way. I’m grateful for the memories we’ve made, and I hope there are many more good moments ahead. ✨</p><button class="close" id="close">CLOSE</button></article></div>
+</main>
+<script>
+const start=new Date('2019-09-01T00:00:00');const today=new Date();today.setHours(0,0,0,0);
+const days=Math.max(0,Math.floor((today-start)/86400000));document.getElementById('days').textContent=days.toLocaleString('en-AU');
+let level=0,lights=1042;const scene=document.getElementById('scene');
+document.getElementById('grow').addEventListener('click',()=>{level++;lights+=Math.round(38+Math.random()*26);document.getElementById('lightCount').textContent=`That's ${lights.toLocaleString('en-AU')} lights`;scene.classList.add('grown');document.getElementById('gifts').classList.toggle('show',level>=4);if(level>=7)document.getElementById('note').classList.add('open')});
+document.getElementById('close').addEventListener('click',()=>document.getElementById('note').classList.remove('open'));
+document.getElementById('note').addEventListener('click',e=>{if(e.target.id==='note')e.currentTarget.classList.remove('open')});
+</script></body></html>
